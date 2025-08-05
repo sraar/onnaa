@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Student Dashboard - ONESMOS NESIB ACADEMY</title>
+<link rel="stylesheet" href="css/style.css" />
+<style>
+  .grades-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .grades-table th, .grades-table td {
+    border: 1px solid #444;
+    padding: 10px;
+    text-align: center;
+  }
+  .grades-table th {
+    background: #222;
+  }
+</style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">ONESMOS NESIB ACADEMY</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="student-dashboard.html" class="active">Dashboard</a></li>
+      <li><a href="settings.html">Settings</a></li>
+      <li><a href="student-login.html">Logout</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>Student Dashboard</h1>
+    <p id="welcomeMsg"></p>
+    <h2>Your Grades</h2>
+    <table class="grades-table">
+      <thead>
+        <tr>
+          <th>Subject</th>
+          <th>1st Midterm (20)</th>
+          <th>2nd Midterm (20)</th>
+          <th>Final Exam (60)</th>
+          <th>Total (100)</th>
+          <th>Result</th>
+        </tr>
+      </thead>
+      <tbody id="gradesBody">
+        <!-- Dynamic grades -->
+      </tbody>
+    </table>
+    <p id="averageResult"></p>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 ONESMOS NESIB ACADEMY. All rights reserved.</p>
+  </footer>
+
+<script src="js/scripts.js"></script>
+<script>
+  // Demo student grades data
+  const demoGrades = {
+    "Maths": [15, 16, 50],
+    "Biology": [12, 14, 40],
+    "Chemistry": [18, 17, 55],
+    "Afaan Oromo": [16, 15, 48],
+    "Physics": [14, 13, 45],
+    "ICT": [17, 18, 52],
+    "Agriculture": [13, 14, 44],
+    "English": [16, 17, 50]
+  };
+
+  // Calculate total and average
+  function calculateGrades() {
+    let totalSum = 0;
+    let subjectCount = 0;
+    const tbody = document.getElementById('gradesBody');
+    tbody.innerHTML = '';
+
+    for (const subject in demoGrades) {
+      const [mid1, mid2, final] = demoGrades[subject];
+      const total = mid1 + mid2 + final;
+      totalSum += total;
+      subjectCount++;
+      const result = total >= 60 ? 'Pass' : 'Fail';
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${subject}</td>
+        <td>${mid1}</td>
+        <td>${mid2}</td>
+        <td>${final}</td>
+        <td>${total}</td>
+        <td>${result}</td>
+      `;
+      tbody.appendChild(tr);
+    }
+
+    const average = totalSum / subjectCount;
+    document.getElementById('averageResult').textContent = `Average Score: ${average.toFixed(2)} - ${average >= 60 ? 'Passed' : 'Failed'}`;
+  }
+
+  // Show welcome message with username from URL query param
+  function getUsernameFromURL() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('user') || 'Student';
+  }
+
+  document.getElementById('welcomeMsg').textContent = `Welcome, ${getUsernameFromURL()}!`;
+  calculateGrades();
+</script>
+</body>
+</html>

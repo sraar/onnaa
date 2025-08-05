@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Admin Login - ONESMOS NESIB ACADEMY</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">ONESMOS NESIB ACADEMY</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="admin-login.html" class="active">Admin Login</a></li>
+      <li><a href="student-login.html">Student Login</a></li>
+    </ul>
+  </nav>
+
+  <main class="login-container">
+    <h1>Admin Login</h1>
+    <form id="adminLoginForm">
+      <label for="adminUsername">Username</label>
+      <input type="text" id="adminUsername" name="username" required />
+      <label for="adminPassword">Password</label>
+      <input type="password" id="adminPassword" name="password" required />
+      <button type="submit" class="btn-primary">Login</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 ONESMOS NESIB ACADEMY. All rights reserved.</p>
+  </footer>
+
+<script src="js/scripts.js"></script>
+<script>
+  const adminUser = {
+    username: "ONESMOS",
+    password: "@266234300"
+  };
+
+  document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const username = this.username.value.trim();
+    const password = this.password.value.trim();
+    if (username === adminUser.username && password === adminUser.password) {
+      alert('Admin login successful! Redirecting...');
+      window.location.href = 'admin-dashboard.html';
+    } else {
+      alert('Invalid admin credentials.');
+    }
+  });
+</script>
+</body>
+</html>

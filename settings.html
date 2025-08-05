@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Settings - ONESMOS NESIB ACADEMY</title>
+<link rel="stylesheet" href="css/style.css" />
+<style>
+  .settings-container {
+    max-width: 600px;
+    margin: 40px auto;
+    background: #222;
+    padding: 20px;
+    border-radius: 10px;
+  }
+  label {
+    display: block;
+    margin: 15px 0 5px;
+  }
+  select, input[type="checkbox"] {
+    margin-top: 5px;
+  }
+  .btn-primary {
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">ONESMOS NESIB ACADEMY</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="settings.html" class="active">Settings</a></li>
+      <li><a href="student-dashboard.html">Student Dashboard</a></li>
+      <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+    </ul>
+  </nav>
+
+  <main class="settings-container">
+    <h1>Settings</h1>
+    <form id="settingsForm">
+      <label for="languageSelect">Language</label>
+      <select id="languageSelect" name="language">
+        <option value="en">English</option>
+        <option value="om">Afaan Oromo</option>
+        <option value="am">Amharic</option>
+      </select>
+
+      <label>
+        <input type="checkbox" id="darkModeToggle" />
+        Enable Dark Mode
+      </label>
+
+      <label>
+        <input type="checkbox" id="notificationsToggle" />
+        Enable Notifications
+      </label>
+
+      <button type="submit" class="btn-primary">Save Settings</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 ONESMOS NESIB ACADEMY. All rights reserved.</p>
+  </footer>
+
+<script src="js/scripts.js"></script>
+<script>
+  const settingsForm = document.getElementById('settingsForm');
+  const languageSelect = document.getElementById('languageSelect');
+  const darkModeToggle = document.getElementById('darkModeToggle');
+  const notificationsToggle = document.getElementById('notificationsToggle');
+
+  // Load saved settings
+  window.onload = () => {
+    const language = localStorage.getItem('language') || 'en';
+    const darkMode = localStorage.getItem('darkMode') === 'true';
+    const notifications = localStorage.getItem('notifications') === 'true';
+
+    languageSelect.value = language;
+    darkModeToggle.checked = darkMode;
+    notificationsToggle.checked = notifications;
+
+    if (darkMode) document.body.classList.add('dark-mode');
+  };
+
+  settingsForm.addEventListener('submit', e => {
+    e.preventDefault();
+    localStorage.setItem('language', languageSelect.value);
+    localStorage.setItem('darkMode', darkModeToggle.checked);
+    localStorage.setItem('notifications', notificationsToggle.checked);
+
+    if (darkModeToggle.checked) {
+      document.body.classList.add('dark-mode');
+    } else {
+      document.body.classList.remove('dark-mode');
+    }
+    alert('Settings saved!');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Admin Dashboard - ONESMOS NESIB ACADEMY</title>
+<link rel="stylesheet" href="css/style.css" />
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th, td {
+    border: 1px solid #444;
+    padding: 10px;
+    text-align: center;
+  }
+  th {
+    background: #222;
+  }
+  .btn {
+    padding: 5px 10px;
+    margin: 2px;
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+  }
+  .btn-edit { background-color: #00d1b2; color: #121212;}
+  .btn-delete { background-color: #ff4c4c; color: white;}
+</style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">ONESMOS NESIB ACADEMY</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="admin-dashboard.html" class="active">Dashboard</a></li>
+      <li><a href="settings.html">Settings</a></li>
+      <li><a href="admin-login.html">Logout</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>Admin Dashboard - Manage Students</h1>
+    <table id="studentsTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Password</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Dynamic rows here -->
+      </tbody>
+    </table>
+    <button id="addStudentBtn" class="btn btn-edit">Add New Student</button>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 ONESMOS NESIB ACADEMY. All rights reserved.</p>
+  </footer>
+
+<script src="js/scripts.js"></script>
+<script>
+  // Sample student data with passwords (in real use, store securely)
+  let students = {
+    "Amanuel Tolessa": "password1",
+    "Zenab Fikradin": "password2",
+    "Hunde Dereje": "password3",
+    "Abakabegna Teshome": "password4",
+    "Israel Mengistu": "password5",
+    "Marsimoi Ababe": "password6",
+    "Latera Kefalew": "password7"
+  };
+
+  function renderTable() {
+    const tbody = document.querySelector('#studentsTable tbody');
+    tbody.innerHTML = '';
+    for (const [name, password] of Object.entries(students)) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${name}</td>
+        <td>${password}</td>
+        <td>
+          <button class="btn btn-edit" onclick="editStudent('${name}')">Edit</button>
+          <button class="btn btn-delete" onclick="deleteStudent('${name}')">Delete</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    }
+  }
+
+  function editStudent(name) {
+    const newPassword = prompt(`Enter new password for ${name}:`, students[name]);
+    if (newPassword !== null && newPassword.trim() !== '') {
+      students[name] = newPassword.trim();
+      renderTable();
+    }
+  }
+
+  function deleteStudent(name) {
+    if (confirm(`Delete student ${name}?`)) {
+      delete students[name];
+      renderTable();
+    }
+  }
+
+  document.getElementById('addStudentBtn').addEventListener('click', () => {
+    const newName = prompt('Enter new student name:');
+    if (newName && newName.trim() !== '') {
+      if (students[newName.trim()]) {
+        alert('Student already exists.');
+        return;
+      }
+      const newPass = prompt(`Enter password for ${newName.trim()}:`);
+      if (newPass && newPass.trim() !== '') {
+        students[newName.trim()] = newPass.trim();
+        renderTable();
+      }
+    }
+  });
+
+  renderTable();
+</script>
+</body>
+</html>

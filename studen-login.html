@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Student Login - ONESMOS NESIB ACADEMY</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">ONESMOS NESIB ACADEMY</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="student-login.html" class="active">Student Login</a></li>
+      <li><a href="admin-login.html">Admin Login</a></li>
+    </ul>
+  </nav>
+
+  <main class="login-container">
+    <h1>Student Login</h1>
+    <form id="studentLoginForm">
+      <label for="studentUsername">Username</label>
+      <input type="text" id="studentUsername" name="username" required />
+      <label for="studentPassword">Password</label>
+      <input type="password" id="studentPassword" name="password" required />
+      <button type="submit" class="btn-primary">Login</button>
+    </form>
+    <p><a href="settings.html">Forgot Password or Reset</a></p>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 ONESMOS NESIB ACADEMY. All rights reserved.</p>
+  </footer>
+
+<script src="js/scripts.js"></script>
+<script>
+  // Simple student login simulation
+  const students = {
+    "Amanuel Tolessa": "password1",
+    "Zenab Fikradin": "password2",
+    "Hunde Dereje": "password3",
+    "Abakabegna Teshome": "password4",
+    "Israel Mengistu": "password5",
+    "Marsimoi Ababe": "password6",
+    "Latera Kefalew": "password7"
+  };
+
+  document.getElementById('studentLoginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const username = this.username.value.trim();
+    const password = this.password.value.trim();
+    if (students[username] && students[username] === password) {
+      alert('Login successful! Redirecting to dashboard...');
+      window.location.href = 'student-dashboard.html?user=' + encodeURIComponent(username);
+    } else {
+      alert('Invalid username or password.');
+    }
+  });
+</script>
+</body>
+</html>

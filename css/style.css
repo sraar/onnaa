@@ -1,0 +1,195 @@
+/* css/style.css */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #121212;
+  color: #eee;
+  line-height: 1.6;
+}
+a {
+  color: #00d1b2;
+  text-decoration: none;
+}
+a:hover {
+  color: #1de9b6;
+}
+.navbar {
+  background: #1e1e1e;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+}
+.logo {
+  font-weight: bold;
+  font-size: 1.5rem;
+  color: #00d1b2;
+}
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  margin: 0;
+}
+.nav-links li {
+  display: inline;
+}
+.nav-links li a.active {
+  font-weight: 700;
+}
+.hero {
+  background: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+  text-align: center;
+  padding: 100px 20px;
+  position: relative;
+  color: white;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 0;
+}
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+.hero p {
+  font-size: 1.5rem;
+  margin-bottom: 40px;
+}
+.btn-primary {
+  background-color: #00d1b2;
+  color: #121212;
+  padding: 15px 30px;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: inline-block;
+}
+.btn-primary:hover {
+  background-color: #1de9b6;
+}
+.features {
+  display: flex;
+  gap: 30px;
+  padding: 50px 20px;
+  justify-content: center;
+}
+.feature {
+  background: #222;
+  padding: 20px;
+  border-radius: 10px;
+  flex: 1;
+  max-width: 300px;
+  text-align: center;
+}
+h1, h2 {
+  color: #00d1b2;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #1e1e1e;
+  margin-top: 50px;
+  font-size: 0.9rem;
+}
+.admissions-form-container,
+.academics-container,
+.contact-container,
+.about-container,
+.policy-container,
+.gallery-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+.admissions-form label,
+.contact-form label {
+  display: block;
+  margin-top: 15px;
+  font-weight: 600;
+}
+.admissions-form input,
+.admissions-form select,
+.admissions-form textarea,
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  background: #222;
+  border: none;
+  border-radius: 6px;
+  color: #eee;
+}
+.admissions-form button,
+.contact-form button {
+  margin-top: 20px;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 20px;
+}
+.gallery-grid figure {
+  margin: 0;
+  background: #222;
+  border-radius: 8px;
+  overflow: hidden;
+  color: #eee;
+}
+.gallery-grid img {
+  width: 100%;
+  display: block;
+  height: 200px;
+  object-fit: cover;
+}
+.gallery-grid figcaption {
+  padding: 10px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+.login-container {
+  max-width: 400px;
+  margin: 50px auto;
+  background: #222;
+  padding: 30px;
+  border-radius: 10px;
+}
+.login-container form label {
+  display: block;
+  margin-top: 20px;
+  font-weight: 600;
+}
+.login-container form input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  background: #121212;
+  border: none;
+  border-radius: 5px;
+  color: #eee;
+}
+.login-container form button {
+  margin-top: 30px;
+  width: 100%;
+}
+.subjects-list {
+  list-style-type: square;
+  padding-left: 20px;
+}
+.subjects-list li {
+  margin-bottom: 10px;
+}
+/* Dark Mode toggle */
+.dark-mode {
+  background-color: #121212;
+  color: #eee;
+}

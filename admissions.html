@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admissions - Onesmos Nesib Academy</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+  <header>
+    <h1>Admissions</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="admissions.html" class="active">Admissions</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Apply for Admission</h2>
+      <p>Fill in the form below to apply to ONESMOS NESIB ACADEMY.</p>
+
+      <form id="admissionForm" action="https://formspree.io/f/xblkzyky" method="POST">
+        <label>Full Name:</label>
+        <input type="text" name="name" required>
+
+        <label>Email Address:</label>
+        <input type="email" name="email" required>
+
+        <label>Phone Number:</label>
+        <input type="tel" name="phone" required>
+
+        <label>Grade Applying For:</label>
+        <select name="grade" required>
+          <option value="">Select Grade</option>
+          <option value="Grade 1">Grade 1</option>
+          <option value="Grade 8">Grade 8</option>
+          <option value="Grade 12">Grade 12</option>
+        </select>
+
+        <label>Upload Report (PDF):</label>
+        <input type="file" name="report" accept=".pdf" required>
+
+        <input type="submit" value="Submit Application">
+      </form>
+
+      <p id="admissionThanks" style="display:none; color:green; font-weight:bold;">
+        ✅ Your admission form was successfully submitted. We will contact you shortly.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const admissionForm = document.getElementById('admissionForm');
+    const admissionThanks = document.getElementById('admissionThanks');
+
+    admissionForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const formData = new FormData(admissionForm);
+      fetch(admissionForm.action, {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      }).then(response => {
+        if (response.ok) {
+          admissionForm.style.display = 'none';
+          admissionThanks.style.display = 'block';
+        } else {
+          alert("❌ Error submitting form. Please try again.");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
